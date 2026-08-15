@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Renders a publication-grade, white-background architecture diagram with explicit vector flow arrows.
+Renders a pure, detailed, crystal-clear Mermaid diagram with large readable nodes on a white background.
 """
 
 import subprocess
@@ -13,10 +13,37 @@ HTML_CONTENT = """<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>IncidentTwin - System Architecture Diagram</title>
+  <title>IncidentTwin - Mermaid Architecture Diagram</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Outfit:wght@600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'neutral',
+      flowchart: {
+        curve: 'basis',
+        nodeSpacing: 45,
+        rankSpacing: 55,
+        useMaxWidth: false,
+        htmlLabels: true
+      },
+      themeVariables: {
+        darkMode: false,
+        background: '#ffffff',
+        primaryColor: '#ffffff',
+        primaryTextColor: '#0f172a',
+        primaryBorderColor: '#0284c7',
+        lineColor: '#0284c7',
+        secondaryColor: '#ffffff',
+        tertiaryColor: '#ffffff',
+        fontFamily: 'Plus Jakarta Sans, sans-serif',
+        fontSize: '18px',
+        edgeLabelBackground: '#ffffff'
+      }
+    });
+  </script>
   <style>
     * {
       box-sizing: border-box;
@@ -24,17 +51,16 @@ HTML_CONTENT = """<!DOCTYPE html>
       padding: 0;
     }
     body {
-      width: 1920px;
-      height: 1080px;
+      width: 2200px;
+      height: 1400px;
       background: #ffffff;
       font-family: 'Plus Jakarta Sans', sans-serif;
       color: #0f172a;
-      padding: 26px 40px;
+      padding: 30px 48px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       overflow: hidden;
-      position: relative;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -44,24 +70,24 @@ HTML_CONTENT = """<!DOCTYPE html>
       justify-content: space-between;
       align-items: flex-end;
       border-bottom: 2px solid #e2e8f0;
-      padding-bottom: 10px;
-      z-index: 2;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
     }
-    .header h1 {
+    .header-left h1 {
       font-family: 'Outfit', sans-serif;
-      font-size: 30px;
+      font-size: 34px;
       font-weight: 900;
       color: #0f172a;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       letter-spacing: -0.02em;
     }
-    .header p {
-      font-size: 14.5px;
+    .header-left p {
+      font-size: 16px;
       color: #475569;
       font-weight: 500;
-      margin-top: 2px;
+      margin-top: 3px;
     }
     .badge-group {
       display: flex;
@@ -69,9 +95,9 @@ HTML_CONTENT = """<!DOCTYPE html>
     }
     .badge {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
-      padding: 5px 14px;
+      padding: 6px 14px;
       border-radius: 9999px;
     }
     .badge.crdb {
@@ -89,241 +115,91 @@ HTML_CONTENT = """<!DOCTYPE html>
       border: 1.5px solid #0284c7;
       color: #0369a1;
     }
+    .badge.swarm {
+      background: #d1fae5;
+      border: 1.5px solid #10b981;
+      color: #065f46;
+    }
 
-    /* Main Architecture Layout */
-    .arch-canvas {
-      position: relative;
+    /* Diagram Container */
+    .mermaid-container {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 24px 30px;
       flex: 1;
-      margin: 14px 0;
-      display: grid;
-      grid-template-columns: 310px 1fr 330px;
-      grid-template-rows: 1fr 220px;
-      gap: 18px;
-      z-index: 2;
-    }
-
-    /* Section Boxes */
-    .section-box {
-      background: #ffffff;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 14px;
-      padding: 16px;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
-    }
-    .section-box.ingest {
-      grid-row: 1 / 3;
-      justify-content: space-between;
-    }
-    .section-box.swarm {
-      grid-column: 2 / 3;
-      grid-row: 1 / 2;
-    }
-    .section-box.crdb {
-      grid-column: 2 / 3;
-      grid-row: 2 / 3;
-      background: #faf5ff;
-      border: 1.5px solid #a855f7;
-    }
-    .section-box.aws {
-      grid-column: 3 / 4;
-      grid-row: 1 / 3;
-      justify-content: space-between;
-    }
-
-    .sec-title {
-      font-family: 'Outfit', sans-serif;
-      font-size: 14px;
-      font-weight: 800;
-      color: #0f172a;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 10px;
       display: flex;
       align-items: center;
-      gap: 8px;
-      border-bottom: 1.5px solid #e2e8f0;
-      padding-bottom: 6px;
-    }
-    .sec-title.crdb-h {
-      border-bottom-color: #d8b4fe;
-      color: #581c87;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
     }
 
-    /* Node Cards */
-    .node-card {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 11px 13px;
-      margin-bottom: 9px;
-      position: relative;
-    }
-    .node-card:last-child {
-      margin-bottom: 0;
-    }
-    .node-card.accent-aws {
-      border-left: 4px solid #f59e0b;
-    }
-    .node-card.accent-snow {
-      border-left: 4px solid #0284c7;
-    }
-    .node-card.accent-crdb {
-      border-left: 4px solid #8b5cf6;
-      background: #ffffff;
-    }
-    .node-card.accent-otel {
-      border-left: 4px solid #e11d48;
-    }
-
-    .node-head {
+    .mermaid {
+      width: 100%;
+      height: 100%;
       display: flex;
       align-items: center;
-      gap: 7px;
-      margin-bottom: 4px;
-    }
-    .node-icon {
-      font-size: 17px;
-    }
-    .node-name {
-      font-family: 'Outfit', sans-serif;
-      font-size: 14px;
-      font-weight: 800;
-      color: #0f172a;
-    }
-    .node-text {
-      font-size: 11.5px;
-      color: #475569;
-      line-height: 1.4;
-    }
-    .tag-row {
-      display: flex;
-      gap: 5px;
-      margin-top: 5px;
-    }
-    .tag {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10.5px;
-      font-weight: 700;
-      background: #f1f5f9;
-      border: 1px solid #cbd5e1;
-      padding: 2px 6px;
-      border-radius: 4px;
-      color: #334155;
-    }
-    .tag.purple {
-      background: #ede9fe;
-      border-color: #c4b5fd;
-      color: #6b21a8;
-    }
-    .tag.amber {
-      background: #fef3c7;
-      border-color: #fde68a;
-      color: #92400e;
-    }
-    .tag.sky {
-      background: #e0f2fe;
-      border-color: #bae6fd;
-      color: #0369a1;
+      justify-content: center;
     }
 
-    /* Swarm Layout */
-    .swarm-layout {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      grid-template-rows: 1fr 1fr;
-      gap: 12px;
-      flex: 1;
-    }
-    .agent-box {
-      background: #ffffff;
-      border: 1.5px solid #94a3b8;
-      border-radius: 10px;
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-    }
-    .agent-box::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3.5px;
-      background: linear-gradient(90deg, #0284c7, #10b981);
-      border-top-left-radius: 10px;
-      border-top-right-radius: 10px;
-    }
-    .agent-title {
-      font-family: 'Outfit', sans-serif;
-      font-size: 14px;
-      font-weight: 800;
-      color: #0f172a;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 2px;
-    }
-    .agent-sub {
-      font-size: 11px;
-      color: #0284c7;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 3px;
-    }
-    .agent-desc {
-      font-size: 11.5px;
-      color: #475569;
-      line-height: 1.35;
+    .mermaid svg {
+      width: 100% !important;
+      height: 100% !important;
+      max-height: 1180px !important;
     }
 
-    /* CockroachDB Grid */
-    .crdb-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      flex: 1;
+    /* Custom Styling for Mermaid SVG elements */
+    .mermaid .node rect,
+    .mermaid .node circle,
+    .mermaid .node polygon {
+      stroke-width: 2.5px !important;
+      rx: 10px !important;
+      ry: 10px !important;
     }
-    .crdb-card {
-      background: #ffffff;
-      border: 1.5px solid #c084fc;
-      border-radius: 10px;
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+    .mermaid .edgeLabel {
+      background-color: #ffffff !important;
+      font-size: 14px !important;
+      font-weight: 700 !important;
+      color: #0369a1 !important;
+      padding: 3px 8px !important;
+      border: 1px solid #cbd5e1 !important;
+      border-radius: 6px !important;
     }
-    .crdb-head {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12.5px;
-      font-weight: 800;
-      color: #581c87;
-      margin-bottom: 3px;
+    .mermaid .edgePath path {
+      stroke: #0284c7 !important;
+      stroke-width: 2.5px !important;
     }
-    .crdb-desc {
-      font-size: 11.5px;
-      color: #6b21a8;
-      line-height: 1.35;
+    .mermaid marker path {
+      fill: #0284c7 !important;
+      stroke: #0284c7 !important;
+    }
+    .mermaid .node text {
+      font-family: 'Plus Jakarta Sans', sans-serif !important;
+      font-size: 16px !important;
+      font-weight: 600 !important;
+      line-height: 1.4 !important;
     }
 
-    /* Flow Connectors Row */
-    .flow-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      color: #2563eb;
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      padding: 3px 8px;
-      border-radius: 6px;
-      margin-top: 4px;
+    /* Color classes */
+    .mermaid .node.crdbNode rect {
+      fill: #faf5ff !important;
+      stroke: #7c3aed !important;
+    }
+    .mermaid .node.awsNode rect {
+      fill: #fffbeb !important;
+      stroke: #d97706 !important;
+    }
+    .mermaid .node.agentNode rect {
+      fill: #ecfdf5 !important;
+      stroke: #059669 !important;
+    }
+    .mermaid .node.snowNode rect {
+      fill: #f0f9ff !important;
+      stroke: #0284c7 !important;
+    }
+    .mermaid .node.uiNode rect {
+      fill: #f8fafc !important;
+      stroke: #334155 !important;
     }
 
     /* Footer */
@@ -333,16 +209,17 @@ HTML_CONTENT = """<!DOCTYPE html>
       align-items: center;
       border-top: 2px solid #e2e8f0;
       padding-top: 10px;
-      font-size: 13px;
+      margin-top: 10px;
+      font-size: 14px;
       color: #64748b;
-      z-index: 2;
+      font-weight: 500;
     }
-    .footer-left {
+    .footer-brand {
+      color: #1e293b;
+      font-weight: 700;
       display: flex;
       align-items: center;
       gap: 8px;
-      color: #1e293b;
-      font-weight: 700;
     }
     .dot {
       width: 8px;
@@ -358,253 +235,100 @@ HTML_CONTENT = """<!DOCTYPE html>
   <!-- HEADER -->
   <div class="header">
     <div class="header-left">
-      <h1>🪳 IncidentTwin: System Architecture Diagram</h1>
-      <p>Multi-Agent Swarm Orchestration with CockroachDB Distributed Memory, AWS Bedrock AI Core & ServiceNow ITSM</p>
+      <h1>🪳 IncidentTwin: Multi-Agent Architecture Diagram</h1>
+      <p>Detailed Interactions: CockroachDB Cloud, AWS Infrastructure, 6-Agent LangGraph Swarm & ServiceNow ITSM</p>
     </div>
     <div class="badge-group">
       <div class="badge crdb">🪳 CockroachDB (pgvector & ACID)</div>
       <div class="badge aws">☁️ AWS (Bedrock & App Runner)</div>
+      <div class="badge swarm">🤖 6-Agent LangGraph Swarm</div>
       <div class="badge snow">🎫 ServiceNow ITSM</div>
     </div>
   </div>
 
-  <!-- MAIN CANVAS -->
-  <div class="arch-canvas">
+  <!-- MERMAID DIAGRAM -->
+  <div class="mermaid-container">
+    <div class="mermaid">
+flowchart TD
+    %% ==========================================
+    %% 1. INGESTION SOURCES
+    %% ==========================================
+    CW["📊 <b>Amazon CloudWatch</b><br>• p99 Latency Alarms<br>• EventBridge Rule Trigger"]:::awsNode
+    OTEL["🎯 <b>OpenTelemetry (MELT)</b><br>• Distributed Traces<br>• High-Frequency Stream"]:::snowNode
+    SNOW["🎫 <b>ServiceNow Table API</b><br>• Incidents (incident)<br>• CI Graph (cmdb_ci)"]:::snowNode
 
-    <!-- 1. INGESTION & ITSM (LEFT) -->
-    <div class="section-box ingest">
-      <div>
-        <div class="sec-title">🚨 1. Ingestion & ITSM</div>
+    %% ==========================================
+    %% 2. 6-AGENT SWARM
+    %% ==========================================
+    A1["🚨 <b>1. Anomaly Detector Agent</b><br>Signal Ingest & Statistical Triage"]:::agentNode
+    A2["🗺️ <b>2. Context & Topology Agent</b><br>CMDB Blast Radius & Isolation"]:::agentNode
+    A3["🧠 <b>3. Memory & SOP Agent</b><br>pgvector Recall & Failure Filter"]:::agentNode
+    A4["🛠️ <b>4. Mitigator Agent</b><br>Bedrock Root-Cause & Plan Synthesis"]:::agentNode
+    A5["🛡️ <b>5. Human Approval Gateway</b><br>Transactional 1-Click HITL Gate"]:::agentNode
+    A6["📝 <b>6. Post-Mortem Learner Agent</b><br>SLA Recovery & Vector Writeback"]:::agentNode
+    CHAT["💬 <b>NL2SQL Query Assistant</b><br>Conversational SRE Assistant"]:::uiNode
 
-        <div class="node-card accent-aws">
-          <div class="node-head">
-            <span class="node-icon">📊</span>
-            <span class="node-name">Amazon CloudWatch</span>
-          </div>
-          <p class="node-text">Real-time p99 latency threshold alarms, CPU/Memory telemetry, and EventBridge trigger bus.</p>
-          <div class="tag-row">
-            <span class="tag amber">p99 Alarms</span>
-            <span class="tag amber">EventBridge</span>
-          </div>
-          <div class="flow-badge">➔ Triggers Swarm DAG</div>
-        </div>
+    %% ==========================================
+    %% 3. COCKROACHDB TABLES
+    %% ==========================================
+    T_STATE[("💾 <b>workflow_state Table</b><br>• ACID Serializable Checkpoints<br>• 0 Lost State on Worker Kill (-9)")]:::crdbNode
+    T_MEM[("🧠 <b>incident_memory Table</b><br>• Native pgvector 1536d Index<br>• WHERE outcome != 'FAILED' Filter")]:::crdbNode
+    T_CMDB[("🗺️ <b>cmdb_services Table</b><br>• Relational Topology Graph<br>• Upstream/Downstream CI Health")]:::crdbNode
+    T_SNOW[("📑 <b>snow_tickets Table</b><br>• Local Bidirectional ITSM Mirror<br>• Offline Outage Resilience")]:::crdbNode
 
-        <div class="node-card accent-snow">
-          <div class="node-head">
-            <span class="node-icon">🎫</span>
-            <span class="node-name">ServiceNow Table API</span>
-          </div>
-          <p class="node-text">Bidirectional incident sync, Configuration Item (CI) normalization, and automated state updates.</p>
-          <div class="tag-row">
-            <span class="tag sky">REST Table API</span>
-            <span class="tag sky">CI Graph</span>
-          </div>
-          <div class="flow-badge">➔ Syncs with snow_tickets</div>
-        </div>
+    %% ==========================================
+    %% 4. AWS SERVICES & SRE UI
+    %% ==========================================
+    B_REASON["🧠 <b>Amazon Bedrock AI Core</b><br>• Foundation Model Multi-Agent Reasoning<br>• Zero Data Retention Security"]:::awsNode
+    B_TITAN["📐 <b>Amazon Titan Embeddings</b><br>• 1536-Dimensional Dense Vectors"]:::awsNode
+    S3["🗄️ <b>Amazon S3 Storage</b><br>• Immutable Post-Mortems & Logs"]:::awsNode
+    DASH["💻 <b>React 18 SRE Command Center</b><br>• React Flow Topology Map<br>• Apache ECharts Live MELT Stream"]:::uiNode
 
-        <div class="node-card accent-otel">
-          <div class="node-head">
-            <span class="node-icon">🎯</span>
-            <span class="node-name">OpenTelemetry (MELT)</span>
-          </div>
-          <p class="node-text">Live metrics and distributed traces from microservices (<code>checkout-api</code>, <code>inventory</code>).</p>
-          <div class="tag-row">
-            <span class="tag">OTel Stream</span>
-            <span class="tag">Trace Spans</span>
-          </div>
-          <div class="flow-badge">➔ High-Frequency Stream</div>
-        </div>
-      </div>
+    %% ==========================================
+    %% CONNECTIONS & FLOWS
+    %% ==========================================
+    %% Ingest to Agent 1
+    CW -->|p99 Alarm Breach| A1
+    OTEL -->|Telemetry Spans| A1
+    SNOW -->|Ticket Ingest| T_SNOW
+    T_SNOW -->|Normalized Ticket| A1
 
-      <div class="node-card" style="background: #f1f5f9; border-color: #cbd5e1; margin-top: 8px;">
-        <div class="node-head">
-          <span class="node-icon">👥</span>
-          <span class="node-name">SRE Command Center</span>
-        </div>
-        <p class="node-text">React 18 SPA with React Flow blast-radius map, Apache ECharts, and 1-click Approval Gateway.</p>
-      </div>
+    %% Agent Swarm Pipeline
+    A1 -->|1. Triage Delta| A2
+    A2 -->|2. Isolated Context| A3
+    A3 -->|3. Filtered Playbooks| A4
+    A4 -->|4. Propose Mitigation| A5
+    A5 -->|5. Operator Approval| A6
+
+    %% Agent to CockroachDB
+    A1 -.->|ACID Checkpoint| T_STATE
+    A2 <-->|CMDB Traversal| T_CMDB
+    A3 <-->|Vector L2 Search| T_MEM
+    A5 -.->|Durable Pause| T_STATE
+    A6 -->|Write Learned Embedding| T_MEM
+    CHAT <-->|Dynamic SQL Execution| T_CMDB
+    CHAT <-->|Query State| T_STATE
+
+    %% Agent to AWS
+    A3 <-->|1536d Embeddings| B_TITAN
+    A4 <-->|Root-Cause Synthesis| B_REASON
+    A6 -->|Archive Report| S3
+    A6 -->|Resolve Ticket| SNOW
+    CHAT <-->|NL2SQL Reasoning| B_REASON
+
+    %% UI Integration
+    A5 <-->|WebSocket Approval Stream| DASH
+    T_CMDB -->|Live Topology Map| DASH
     </div>
-
-    <!-- 2. 6-AGENT SWARM (CENTER TOP) -->
-    <div class="section-box swarm">
-      <div class="sec-title">🤖 2. 6-Agent LangGraph Swarm (FastAPI Runtime Orchestrator)</div>
-      
-      <div class="swarm-layout">
-        <!-- 1. Detector -->
-        <div class="agent-box">
-          <div>
-            <div class="agent-title">🚨 Anomaly Detector</div>
-            <div class="agent-sub">Step 1: Signal Triage</div>
-            <p class="agent-desc">Ingests CloudWatch & OTel telemetry alarms, flags threshold breaches, and starts the DAG.</p>
-          </div>
-          <div class="flow-badge">➔ 1. Checkpoints State in CRDB</div>
-        </div>
-
-        <!-- 2. Context -->
-        <div class="agent-box">
-          <div>
-            <div class="agent-title">🗺️ Context Agent</div>
-            <div class="agent-sub">Step 2: CMDB Traversal</div>
-            <p class="agent-desc">Traverses CockroachDB CMDB dependency trees to isolate faulty nodes and cascade impact.</p>
-          </div>
-          <div class="flow-badge">➔ 2. Queries cmdb_services</div>
-        </div>
-
-        <!-- 3. Memory -->
-        <div class="agent-box">
-          <div>
-            <div class="agent-title">🧠 Memory & SOP</div>
-            <div class="agent-sub">Step 3: pgvector Recall</div>
-            <p class="agent-desc">Searches 1536d vector memory for SOPs while filtering out historically failed mitigations.</p>
-          </div>
-          <div class="flow-badge">➔ 3. Titan Vectors & Negative RAG</div>
-        </div>
-
-        <!-- 4. Mitigator -->
-        <div class="agent-box">
-          <div>
-            <div class="agent-title">🛠️ Mitigator Agent</div>
-            <div class="agent-sub">Step 4: Bedrock Synthesis</div>
-            <p class="agent-desc">Synthesizes remediation runbooks with Bedrock models and pauses at the Human Approval Gate.</p>
-          </div>
-          <div class="flow-badge">➔ 4. Proposes Remediation Plan</div>
-        </div>
-
-        <!-- 5. Learner -->
-        <div class="agent-box">
-          <div>
-            <div class="agent-title">📝 Post-Mortem Learner</div>
-            <div class="agent-sub">Step 5: Continuous Learning</div>
-            <p class="agent-desc">Validates SLA recovery, archives S3 post-mortems, and transactionally commits new vector rules.</p>
-          </div>
-          <div class="flow-badge">➔ 5. pgvector Memory Writeback</div>
-        </div>
-
-        <!-- 6. NL2SQL -->
-        <div class="agent-box">
-          <div>
-            <div class="agent-title">💬 NL2SQL Query Agent</div>
-            <div class="agent-sub">SRE Assistant</div>
-            <p class="agent-desc">Translates conversational operator queries into verified CockroachDB SQL queries.</p>
-          </div>
-          <div class="flow-badge">➔ Dynamic SQL Introspection</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 3. COCKROACHDB DATA & CONSENSUS ENGINE (CENTER BOTTOM) -->
-    <div class="section-box crdb">
-      <div class="sec-title crdb-h">🪳 3. CockroachDB Cloud (Distributed Memory & Multi-Region Consensus)</div>
-
-      <div class="crdb-grid">
-        <div class="crdb-card">
-          <div>
-            <div class="crdb-head">💾 workflow_state</div>
-            <p class="crdb-desc">ACID serializable checkpoints on every node. Hard-killing worker (<code>kill -9</code>) produces <strong>0 lost state</strong>.</p>
-          </div>
-          <div class="flow-badge" style="background: #f3e8ff; border-color: #d8b4fe; color: #7e22ce;">Raft Consensus Checkpoint</div>
-        </div>
-
-        <div class="crdb-card">
-          <div>
-            <div class="crdb-head">🧠 incident_memory</div>
-            <p class="crdb-desc">Native <code>pgvector</code> 1536d index storing SOPs & historical post-mortems with outcome tags.</p>
-          </div>
-          <div class="flow-badge" style="background: #f3e8ff; border-color: #d8b4fe; color: #7e22ce;">VECTOR(1536) & Negative RAG</div>
-        </div>
-
-        <div class="crdb-card">
-          <div>
-            <div class="crdb-head">🗺️ cmdb_services</div>
-            <p class="crdb-desc">Relational dependency graph, upstream/downstream topology, and real-time CI health metrics.</p>
-          </div>
-          <div class="flow-badge" style="background: #f3e8ff; border-color: #d8b4fe; color: #7e22ce;">Topology Blast Radius</div>
-        </div>
-
-        <div class="crdb-card">
-          <div>
-            <div class="crdb-head">📑 snow_tickets</div>
-            <p class="crdb-desc">Bidirectional local mirror of enterprise ServiceNow tickets for offline resilience & consistency.</p>
-          </div>
-          <div class="flow-badge" style="background: #f3e8ff; border-color: #d8b4fe; color: #7e22ce;">ITSM Dual-Write Mirror</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 4. AWS CLOUD SERVICES (RIGHT) -->
-    <div class="section-box aws">
-      <div>
-        <div class="sec-title">☁️ 4. AWS Infrastructure</div>
-
-        <div class="node-card accent-aws">
-          <div class="node-head">
-            <span class="node-icon">🧠</span>
-            <span class="node-name">Amazon Bedrock</span>
-          </div>
-          <p class="node-text">Foundation models for agent reasoning, SOP synthesis, and Amazon Titan 1536-dim embeddings.</p>
-          <div class="tag-row">
-            <span class="tag amber">Foundation Models</span>
-            <span class="tag amber">Titan Embeddings</span>
-          </div>
-          <div class="flow-badge" style="background: #fffbeb; border-color: #fde68a; color: #b45309;">AI Reasoning Core</div>
-        </div>
-
-        <div class="node-card accent-aws">
-          <div class="node-head">
-            <span class="node-icon">🚀</span>
-            <span class="node-name">AWS App Runner</span>
-          </div>
-          <p class="node-text">Serverless container runtime hosting FastAPI + React 18 SPA on port <code>:8080</code> with managed TLS.</p>
-          <div class="tag-row">
-            <span class="tag amber">Port :8080</span>
-            <span class="tag amber">Live HTTPS</span>
-          </div>
-          <div class="flow-badge" style="background: #fffbeb; border-color: #fde68a; color: #b45309;">Full-Stack Hosting</div>
-        </div>
-
-        <div class="node-card accent-aws">
-          <div class="node-head">
-            <span class="node-icon">📦</span>
-            <span class="node-name">Amazon ECR</span>
-          </div>
-          <p class="node-text">Private container repository holding hardened multi-stage <code>linux/amd64</code> images.</p>
-          <div class="tag-row">
-            <span class="tag amber">incidenttwin-app</span>
-            <span class="tag amber">IAM Roles</span>
-          </div>
-        </div>
-
-        <div class="node-card accent-aws">
-          <div class="node-head">
-            <span class="node-icon">🗄️</span>
-            <span class="node-name">Amazon S3</span>
-          </div>
-          <p class="node-text">Immutable storage archiving structured incident post-mortems, telemetry dumps, and audit logs.</p>
-          <div class="tag-row">
-            <span class="tag amber">Post-Mortem Bucket</span>
-            <span class="tag amber">Audit Trail</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="node-card" style="background: #f1f5f9; border-color: #cbd5e1; margin-top: 8px;">
-        <div class="node-head">
-          <span class="node-icon">⚡</span>
-          <span class="node-name">Live Endpoint</span>
-        </div>
-        <p class="node-text" style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #0284c7;">https://xpv9fgm2cc.us-east-1.awsapprunner.com</p>
-      </div>
-    </div>
-
   </div>
 
   <!-- FOOTER -->
   <div class="footer">
-    <div class="footer-left">
+    <div class="footer-brand">
       <div class="dot"></div>
       <span>IncidentTwin • Autonomous Site Reliability Engineering Digital Twin</span>
     </div>
-    <div>Multi-Region Distributed SQL • Amazon Bedrock AI • 1-Click Human Approval Gateway • Live on AWS App Runner</div>
+    <div>Live Production Application on AWS App Runner: https://xpv9fgm2cc.us-east-1.awsapprunner.com</div>
   </div>
 
 </body>
@@ -626,12 +350,12 @@ def main():
         "--disable-gpu",
         "--virtual-time-budget=7000",
         "--run-all-compositor-stages-before-draw",
-        "--window-size=1920,1080",
+        "--window-size=2200,1400",
         f"--screenshot={png_out}",
         f"file://{temp_html_path}"
     ]
 
-    print(f"==> Rendering White-Background Architecture Diagram to {png_out}...")
+    print(f"==> Rendering Clean Pure Mermaid Architecture Diagram to {png_out}...")
     subprocess.run(chrome_cmd, check=True)
 
     if desktop_png.parent.exists():
@@ -639,7 +363,7 @@ def main():
         print(f"==> Copied to {desktop_png}")
 
     os.remove(temp_html_path)
-    print("==> Architecture Diagram PNG generation complete!")
+    print("==> Pure Mermaid Architecture Diagram PNG generation complete!")
 
 if __name__ == "__main__":
     main()
