@@ -1,0 +1,12 @@
+{
+  "name": "incidenttwin-loadgen",
+  "version": "1.0.0",
+  "description": "Load injector + incident trigger for IncidentTwin demo",
+  "main": "load.js",
+  "scripts": {
+    "start": "node load.js"
+  },
+  "dependencies": {
+    "axios": "^1.7.9"
+  }
+}
