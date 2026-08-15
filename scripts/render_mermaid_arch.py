@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Renders a pure, detailed, crystal-clear Mermaid diagram with large readable nodes on a white background.
+Renders a clean, pure Mermaid DAG architecture diagram without subgraph box-overlap issues.
 """
 
 import subprocess
@@ -13,7 +13,7 @@ HTML_CONTENT = """<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>IncidentTwin - Mermaid Architecture Diagram</title>
+  <title>IncidentTwin - End-to-End System Architecture</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Outfit:wght@600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -25,7 +25,7 @@ HTML_CONTENT = """<!DOCTYPE html>
       flowchart: {
         curve: 'basis',
         nodeSpacing: 45,
-        rankSpacing: 55,
+        rankSpacing: 50,
         useMaxWidth: false,
         htmlLabels: true
       },
@@ -39,7 +39,7 @@ HTML_CONTENT = """<!DOCTYPE html>
         secondaryColor: '#ffffff',
         tertiaryColor: '#ffffff',
         fontFamily: 'Plus Jakarta Sans, sans-serif',
-        fontSize: '18px',
+        fontSize: '16px',
         edgeLabelBackground: '#ffffff'
       }
     });
@@ -51,43 +51,30 @@ HTML_CONTENT = """<!DOCTYPE html>
       padding: 0;
     }
     body {
-      width: 2200px;
-      height: 1400px;
       background: #ffffff;
       font-family: 'Plus Jakarta Sans', sans-serif;
       color: #0f172a;
-      padding: 30px 48px;
+      padding: 36px 48px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
+      align-items: center;
+      min-width: 2200px;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Header */
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      border-bottom: 2px solid #e2e8f0;
-      padding-bottom: 12px;
-      margin-bottom: 12px;
-    }
-    .header-left h1 {
+    .title-banner {
+      width: 100%;
+      max-width: 2100px;
       font-family: 'Outfit', sans-serif;
-      font-size: 34px;
+      font-size: 30px;
       font-weight: 900;
       color: #0f172a;
+      margin-bottom: 24px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid #e2e8f0;
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      letter-spacing: -0.02em;
-    }
-    .header-left p {
-      font-size: 16px;
-      color: #475569;
-      font-weight: 500;
-      margin-top: 3px;
     }
     .badge-group {
       display: flex;
@@ -115,50 +102,25 @@ HTML_CONTENT = """<!DOCTYPE html>
       border: 1.5px solid #0284c7;
       color: #0369a1;
     }
-    .badge.swarm {
-      background: #d1fae5;
-      border: 1.5px solid #10b981;
-      color: #065f46;
-    }
-
-    /* Diagram Container */
-    .mermaid-container {
-      background: #ffffff;
-      border: 2px solid #cbd5e1;
-      border-radius: 16px;
-      padding: 24px 30px;
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
-    }
 
     .mermaid {
+      background: #ffffff;
       width: 100%;
-      height: 100%;
+      max-width: 2100px;
       display: flex;
-      align-items: center;
       justify-content: center;
     }
 
-    .mermaid svg {
-      width: 100% !important;
-      height: 100% !important;
-      max-height: 1180px !important;
-    }
-
-    /* Custom Styling for Mermaid SVG elements */
     .mermaid .node rect,
     .mermaid .node circle,
     .mermaid .node polygon {
-      stroke-width: 2.5px !important;
+      stroke-width: 2.2px !important;
       rx: 10px !important;
       ry: 10px !important;
     }
     .mermaid .edgeLabel {
       background-color: #ffffff !important;
-      font-size: 14px !important;
+      font-size: 13.5px !important;
       font-weight: 700 !important;
       color: #0369a1 !important;
       padding: 3px 8px !important;
@@ -167,7 +129,7 @@ HTML_CONTENT = """<!DOCTYPE html>
     }
     .mermaid .edgePath path {
       stroke: #0284c7 !important;
-      stroke-width: 2.5px !important;
+      stroke-width: 2.2px !important;
     }
     .mermaid marker path {
       fill: #0284c7 !important;
@@ -175,12 +137,12 @@ HTML_CONTENT = """<!DOCTYPE html>
     }
     .mermaid .node text {
       font-family: 'Plus Jakarta Sans', sans-serif !important;
-      font-size: 16px !important;
+      font-size: 15px !important;
       font-weight: 600 !important;
       line-height: 1.4 !important;
     }
 
-    /* Color classes */
+    /* Color Classes */
     .mermaid .node.crdbNode rect {
       fill: #faf5ff !important;
       stroke: #7c3aed !important;
@@ -201,75 +163,41 @@ HTML_CONTENT = """<!DOCTYPE html>
       fill: #f8fafc !important;
       stroke: #334155 !important;
     }
-
-    /* Footer */
-    .footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-top: 2px solid #e2e8f0;
-      padding-top: 10px;
-      margin-top: 10px;
-      font-size: 14px;
-      color: #64748b;
-      font-weight: 500;
-    }
-    .footer-brand {
-      color: #1e293b;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #10b981;
-      box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
-    }
   </style>
 </head>
 <body>
 
-  <!-- HEADER -->
-  <div class="header">
-    <div class="header-left">
-      <h1>🪳 IncidentTwin: Multi-Agent Architecture Diagram</h1>
-      <p>Detailed Interactions: CockroachDB Cloud, AWS Infrastructure, 6-Agent LangGraph Swarm & ServiceNow ITSM</p>
-    </div>
+  <div class="title-banner">
+    <div>🪳 IncidentTwin: End-to-End System Architecture Diagram</div>
     <div class="badge-group">
       <div class="badge crdb">🪳 CockroachDB (pgvector & ACID)</div>
       <div class="badge aws">☁️ AWS (Bedrock & App Runner)</div>
-      <div class="badge swarm">🤖 6-Agent LangGraph Swarm</div>
       <div class="badge snow">🎫 ServiceNow ITSM</div>
     </div>
   </div>
 
-  <!-- MERMAID DIAGRAM -->
-  <div class="mermaid-container">
-    <div class="mermaid">
+  <div class="mermaid">
 flowchart TD
     %% ==========================================
-    %% 1. INGESTION SOURCES
+    %% INGESTION SOURCES
     %% ==========================================
-    CW["📊 <b>Amazon CloudWatch</b><br>• p99 Latency Alarms<br>• EventBridge Rule Trigger"]:::awsNode
-    OTEL["🎯 <b>OpenTelemetry (MELT)</b><br>• Distributed Traces<br>• High-Frequency Stream"]:::snowNode
+    CW["📊 <b>Amazon CloudWatch</b><br>• p99 Latency Alarms<br>• Container CPU/Memory & Logs"]:::awsNode
+    OTEL["🎯 <b>OpenTelemetry Stream (MELT)</b><br>• Microservice Spans (checkout-api)<br>• High-Frequency Telemetry (:5091)"]:::snowNode
     SNOW["🎫 <b>ServiceNow Table API</b><br>• Incidents (incident)<br>• CI Graph (cmdb_ci)"]:::snowNode
 
     %% ==========================================
-    %% 2. 6-AGENT SWARM
+    %% 6-AGENT SWARM
     %% ==========================================
     A1["🚨 <b>1. Anomaly Detector Agent</b><br>Signal Ingest & Statistical Triage"]:::agentNode
-    A2["🗺️ <b>2. Context & Topology Agent</b><br>CMDB Blast Radius & Isolation"]:::agentNode
-    A3["🧠 <b>3. Memory & SOP Agent</b><br>pgvector Recall & Failure Filter"]:::agentNode
-    A4["🛠️ <b>4. Mitigator Agent</b><br>Bedrock Root-Cause & Plan Synthesis"]:::agentNode
+    A2["🗺️ <b>2. Context & Topology Agent</b><br>CMDB Graph Traversal & Blast Radius"]:::agentNode
+    A3["🧠 <b>3. Memory & SOP Agent</b><br>pgvector Semantic Recall & Negative Filter"]:::agentNode
+    A4["🛠️ <b>4. Diagnosis & Mitigator Agent</b><br>Bedrock Root-Cause & Plan Synthesis"]:::agentNode
     A5["🛡️ <b>5. Human Approval Gateway</b><br>Transactional 1-Click HITL Gate"]:::agentNode
     A6["📝 <b>6. Post-Mortem Learner Agent</b><br>SLA Recovery & Vector Writeback"]:::agentNode
-    CHAT["💬 <b>NL2SQL Query Assistant</b><br>Conversational SRE Assistant"]:::uiNode
+    A_SQL["💬 <b>NL2SQL Query Assistant</b><br>Conversational SRE Assistant"]:::uiNode
 
     %% ==========================================
-    %% 3. COCKROACHDB TABLES
+    %% COCKROACHDB TABLES
     %% ==========================================
     T_STATE[("💾 <b>workflow_state Table</b><br>• ACID Serializable Checkpoints<br>• 0 Lost State on Worker Kill (-9)")]:::crdbNode
     T_MEM[("🧠 <b>incident_memory Table</b><br>• Native pgvector 1536d Index<br>• WHERE outcome != 'FAILED' Filter")]:::crdbNode
@@ -277,58 +205,43 @@ flowchart TD
     T_SNOW[("📑 <b>snow_tickets Table</b><br>• Local Bidirectional ITSM Mirror<br>• Offline Outage Resilience")]:::crdbNode
 
     %% ==========================================
-    %% 4. AWS SERVICES & SRE UI
+    %% AWS SERVICES & SRE UI
     %% ==========================================
-    B_REASON["🧠 <b>Amazon Bedrock AI Core</b><br>• Foundation Model Multi-Agent Reasoning<br>• Zero Data Retention Security"]:::awsNode
-    B_TITAN["📐 <b>Amazon Titan Embeddings</b><br>• 1536-Dimensional Dense Vectors"]:::awsNode
+    B_REASON["🧠 <b>Amazon Bedrock AI Core</b><br>• Foundation Model Reasoning<br>• Zero Data Retention Security"]:::awsNode
+    B_TITAN["📐 <b>Amazon Titan Embeddings</b><br>• 1536-Dimensional Vectors"]:::awsNode
+    APPRUNNER["🚀 <b>AWS App Runner Service</b><br>• Full-Stack Container (:8080)<br>• Managed HTTPS TLS & Auto-Scale"]:::awsNode
     S3["🗄️ <b>Amazon S3 Storage</b><br>• Immutable Post-Mortems & Logs"]:::awsNode
     DASH["💻 <b>React 18 SRE Command Center</b><br>• React Flow Topology Map<br>• Apache ECharts Live MELT Stream"]:::uiNode
 
     %% ==========================================
-    %% CONNECTIONS & FLOWS
+    %% FLOW CONNECTIONS
     %% ==========================================
-    %% Ingest to Agent 1
     CW -->|p99 Alarm Breach| A1
     OTEL -->|Telemetry Spans| A1
-    SNOW -->|Ticket Ingest| T_SNOW
-    T_SNOW -->|Normalized Ticket| A1
+    SNOW <-->|Bidirectional Sync| T_SNOW
+    T_SNOW -->|Ticket Ingest| A1
 
-    %% Agent Swarm Pipeline
     A1 -->|1. Triage Delta| A2
     A2 -->|2. Isolated Context| A3
     A3 -->|3. Filtered Playbooks| A4
-    A4 -->|4. Propose Mitigation| A5
+    A4 -->|4. Propose Plan| A5
     A5 -->|5. Operator Approval| A6
 
-    %% Agent to CockroachDB
     A1 -.->|ACID Checkpoint| T_STATE
     A2 <-->|CMDB Traversal| T_CMDB
     A3 <-->|Vector L2 Search| T_MEM
-    A5 -.->|Durable Pause| T_STATE
-    A6 -->|Write Learned Embedding| T_MEM
-    CHAT <-->|Dynamic SQL Execution| T_CMDB
-    CHAT <-->|Query State| T_STATE
-
-    %% Agent to AWS
     A3 <-->|1536d Embeddings| B_TITAN
     A4 <-->|Root-Cause Synthesis| B_REASON
-    A6 -->|Archive Report| S3
-    A6 -->|Resolve Ticket| SNOW
-    CHAT <-->|NL2SQL Reasoning| B_REASON
-
-    %% UI Integration
+    A5 -.->|Durable Pause| T_STATE
     A5 <-->|WebSocket Approval Stream| DASH
-    T_CMDB -->|Live Topology Map| DASH
-    </div>
-  </div>
+    A6 -->|Write Learned Embedding| T_MEM
+    A6 -->|Archive S3 Post-Mortem| S3
+    A6 -->|Resolve Ticket| SNOW
 
-  <!-- FOOTER -->
-  <div class="footer">
-    <div class="footer-brand">
-      <div class="dot"></div>
-      <span>IncidentTwin • Autonomous Site Reliability Engineering Digital Twin</span>
-    </div>
-    <div>Live Production Application on AWS App Runner: https://xpv9fgm2cc.us-east-1.awsapprunner.com</div>
+    T_CMDB -->|Live Topology Data| DASH
+    A_SQL <-->|NL2SQL Reasoning| B_REASON
+    A_SQL <-->|Dynamic SQL Execution| T_CMDB
+    APPRUNNER --- DASH
   </div>
 
 </body>
@@ -350,7 +263,7 @@ def main():
         "--disable-gpu",
         "--virtual-time-budget=7000",
         "--run-all-compositor-stages-before-draw",
-        "--window-size=2200,1400",
+        "--window-size=2200,1650",
         f"--screenshot={png_out}",
         f"file://{temp_html_path}"
     ]
@@ -363,7 +276,7 @@ def main():
         print(f"==> Copied to {desktop_png}")
 
     os.remove(temp_html_path)
-    print("==> Pure Mermaid Architecture Diagram PNG generation complete!")
+    print("==> Architecture Diagram PNG generation complete!")
 
 if __name__ == "__main__":
     main()
