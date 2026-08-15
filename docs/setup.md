@@ -165,12 +165,12 @@ Deploy the entire production stack (FastAPI backend + React SPA + CockroachDB co
 
 ```bash
 # Execute 1-click deployment script
-bash deploy.sh
+bash scripts/deploy.sh
 # or
 bash scripts/deploy_aws.sh
 ```
 
-### What `deploy.sh` Does Automatically:
+### What `scripts/deploy.sh` Does Automatically:
 1. Verifies AWS CLI authentication and environment variables.
 2. Creates the private Amazon ECR repository `incidenttwin-app`.
 3. Builds the `linux/amd64` multi-stage production Docker container.
@@ -207,12 +207,11 @@ aws cloudformation deploy \
 * **Solution**: Ensure model access for `anthropic.claude-3-5-sonnet-20240620-v1` is enabled in your AWS Bedrock console under **Model Access (us-east-1)**.
 
 ### Q: Can I run without an active ServiceNow instance?
-* **Solution**: Yes! Leave `SIMULATE_SERVICENOW=true` in `.env`. The built-in in-memory mock engine provides full bidirectional ITSM sync for demo purposes.
+* **Solution**: Yes! Leave `SIMULATE_SERVICENOW=true` in `.env`. The built-in in-memory mock engine provides full bidirectional ITSM sync for testing.
 
 ---
 
 ## 📚 Related Documentation
-* [Technical & Deployment Architecture](architecture.md)
-* [Live Demo & Scenario Walkthrough](demo.md)
-* [System Specifications & Data Models](spec.md)
+* [Technical & Cloud Architecture](architecture.md)
 * [Executive Presentation (PDF)](IncidentTwin_Presentation.pdf)
+

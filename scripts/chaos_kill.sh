@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The hackathon "Chaos Test": hard-kill the agent mid-Approval and let a fresh
+# Zero-Loss Chaos Test: hard-kill the agent mid-Approval and let a fresh
 # process resume the workflow from CockroachDB checkpoint state.
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

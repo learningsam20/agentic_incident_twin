@@ -8,25 +8,30 @@
 ![FastAPI](https://img.shields.io/badge/FastAPI-LangGraph_Orchestrator-009688?style=for-the-badge&logo=fastapi&logoColor=white)
 ![React](https://img.shields.io/badge/React_18-TypeScript_%2B_Vite-61DAFB?style=for-the-badge&logo=react&logoColor=black)
 
-**An autonomous, crash-resilient Site Reliability Engineering (SRE) Command Center powered by CockroachDB Cloud and AWS.**
+### 🌐 Live Production Application
+# 👉 **[https://xpv9fgm2cc.us-east-1.awsapprunner.com](https://xpv9fgm2cc.us-east-1.awsapprunner.com)** 👈
 
-🌐 **[Live Hosted URL](https://xpv9fgm2cc.us-east-1.awsapprunner.com)** • 🎬 **[YouTube Video Demo](https://youtu.be/kwHQFXjggWY)** • 📊 **[Executive Presentation (PDF)](docs/IncidentTwin_Presentation.pdf)** • 🌐 **[HTML Slide Deck](docs/presentation.html)**
-
-
----
-
-### 📚 Documentation Hub
-[🛠️ Developer Setup & Deployment Guide](docs/setup.md) • [🏗️ Technical & Cloud Architecture](docs/architecture.md) • [🧪 Live Demo & Chaos Script](docs/demo.md) • [📋 System Specifications](docs/spec.md)
+🎬 **[Watch YouTube Video Demo](https://youtu.be/kwHQFXjggWY)** • 📊 **[Executive Presentation (PDF)](docs/IncidentTwin_Presentation.pdf)** • 🛠️ **[Developer Setup Guide](docs/setup.md)** • 🏗️ **[Architecture Guide](docs/architecture.md)**
 
 </div>
 
 ---
 
-## 🌟 Executive Overview & Key Innovations
+## ⚡ Executive Overview
 
-<div align="center">
-  <img src="docs/assets/overview_feature_card.png" alt="IncidentTwin Executive Overview & Feature Architecture" width="950" style="border-radius: 8px; border: 1px solid #2a303c; box-shadow: 0 4px 20px rgba(0,0,0,0.5);" />
-</div>
+**IncidentTwin** is an autonomous, crash-resilient Site Reliability Engineering (SRE) Command Center powered by **CockroachDB Cloud** and **AWS**. It combines high-frequency OpenTelemetry stream ingestion, a 4-agent **LangGraph** swarm on **Amazon Bedrock (Claude 3.5 Sonnet)**, and atomic state checkpointing on CockroachDB to diagnose, mitigate, and resolve microservice outages in **under 30 seconds**.
+
+### 🌟 Key Features at a Glance
+
+| Feature | Description | CockroachDB & AWS Capability |
+| :--- | :--- | :--- |
+| **🛡️ Zero-Loss Durable State** | State is atomically checkpointed after every node. Hard-killing the agent process (`kill -9`) causes **zero data loss**; the restarted worker resumes seamlessly. | **CockroachDB ACID Checkpoints** (`workflow_state`) |
+| **🧠 Hybrid Vector RAG** | Vectorizes metric anomalies with Amazon Bedrock embeddings. Searches historical post-mortems via `<->` L2 distance and **actively filters out failed actions**. | **Distributed Vector Indexing** (`VECTOR(1536)`) |
+| **🗺️ Real-Time CMDB Blast Radius** | Discovers upstream/downstream service dependencies and visualizes cascade impacts on an interactive topological map. | **Managed CockroachDB MCP Server** (`cmdb_services`) |
+| **⚡ 1-Click Human Approval Gateway** | Human operators review synthesized diagnoses, confidence scores, and executable runbooks with optional command override and blast-radius cascade resolution. | **Transactional Human Gateway** (`approval_records`) |
+| **📈 Live OTel MELT Correlation** | Ingests OpenTelemetry Metrics, Events, Logs, and Traces into live Apache ECharts time-series graphs synchronized with incident windows. | **CloudWatch / OpenTelemetry Stream** (`metric_samples`) |
+| **🎫 Enterprise ServiceNow Ingest** | Bidirectionally mirrors ServiceNow incidents with automatic Configuration Item name normalization and async batch resolution. | **ServiceNow Table API & Local Mirror** (`snow_tickets`) |
+| **📊 Continuous Learning Dashboard** | Visualizes agent evolution, success vs. failure ratios, historical runbook efficacy, and natural language memory recall. | **Agent Memory Learning Engine** (`incident_memory`) |
 
 ---
 
@@ -86,32 +91,9 @@
 
 ---
 
-## ⚡ The Problem & The IncidentTwin Solution
+## 🏛️ Technical & Multi-Agent Architecture
 
-In production cloud environments, SRE AI agents face critical limitations:
-- **Memory Loss on Worker Crashes**: In-memory agents (LangChain/LangGraph defaults) lose all active state when containers restart or hit Kubernetes OOM kills.
-- **Repeating Historical Mistakes**: Chatbots suggest remediations that previously caused outages because they lack structured failure awareness.
-- **Siloed Context**: Metrics, traces, CMDB graphs, and runbooks live in separate silos, forcing slow manual triage.
-
-**IncidentTwin fixes this by using CockroachDB as a single, distributed system of record for transactional workflow checkpoints, CMDB service topology, and 1536-dimensional vector memory.**
-
----
-
-## 🌟 Key Features at a Glance
-
-| Feature | Description | CockroachDB & AWS Capability |
-| :--- | :--- | :--- |
-| **🛡️ Zero-Loss Durable State** | State is atomically checkpointed after every node. Hard-killing the agent process (`kill -9`) causes **zero data loss**; the restarted worker resumes seamlessly. | **CockroachDB ACID Checkpoints** (`workflow_state`) |
-| **🧠 Hybrid Vector RAG** | Vectorizes metric anomalies with Amazon Bedrock embeddings. Searches historical post-mortems via `<->` L2 distance and **actively filters out failed actions**. | **Distributed Vector Indexing** (`VECTOR(1536)`) |
-| **🗺️ Real-Time CMDB Blast Radius** | Discovers upstream/downstream service dependencies and visualizes cascade impacts on an interactive topological map. | **Managed CockroachDB MCP Server** (`cmdb_services`) |
-| **⚡ 1-Click Human Approval Gateway** | Human operators review synthesized diagnoses, confidence scores, and executable runbooks with optional command override and blast-radius cascade resolution. | **Transactional Human Gateway** (`approval_records`) |
-| **📈 Live OTel MELT Correlation** | Ingests OpenTelemetry Metrics, Events, Logs, and Traces into live Apache ECharts time-series graphs synchronized with incident windows. | **CloudWatch / OpenTelemetry Stream** (`metric_samples`) |
-| **🎫 Enterprise ServiceNow Ingest** | Bidirectionally mirrors ServiceNow incidents with automatic Configuration Item name normalization and async batch resolution. | **ServiceNow Table API & Local Mirror** (`snow_tickets`) |
-| **📊 Continuous Learning Dashboard** | Visualizes agent evolution, success vs. failure ratios, historical runbook efficacy, and natural language memory recall. | **Agent Memory Learning Engine** (`incident_memory`) |
-
----
-
-## 🏛️ System Architecture
+IncidentTwin coordinates a directed multi-agent graph with deterministic transactional checkpointing between every node:
 
 ```mermaid
 flowchart TD
@@ -152,51 +134,98 @@ flowchart TD
 
 ---
 
+## ☁️ Cloud Deployment Topology
+
+The entire application runs on AWS and connects to CockroachDB Multi-Region Cloud:
+
+```mermaid
+flowchart LR
+    subgraph Clients ["👥 SRE Operators & Telemetry Sources"]
+        Browser["🌐 SRE Web Browser\n(HTTPS / WebSockets)"]
+        Microservices["🎯 Target Microservices\n(checkout-api, inventory)"]
+    end
+
+    subgraph AWS_Cloud ["☁️ AWS Cloud Infrastructure (us-east-1)"]
+        ECR["📦 Amazon ECR\n(Private incidenttwin-app:latest)"]
+        AppRunner["🚀 AWS App Runner Service\n(FastAPI Backend + React 18 SPA)\nPort :8080 | HTTPS Managed TLS"]
+        BedrockService["🧠 Amazon Bedrock\n(Claude 3.5 Sonnet & Titan)"]
+        CWService["📊 Amazon CloudWatch\n(Metrics & EventBridge)"]
+        S3Service["📦 Amazon S3\n(Post-Mortem Storage)"]
+    end
+
+    subgraph CockroachCloud ["🪳 CockroachDB Cloud (Serverless / Dedicated)"]
+        CRCluster["Multi-Region CockroachDB Cluster\n(Distributed SQL + Raft Consensus)\nPort 26257 (SSL require)"]
+        PGVector["Native pgvector Index\n(1536-dim Embedding Memory)"]
+    end
+
+    subgraph ITSM ["🏢 Enterprise Integrations"]
+        ServiceNowAPI["🎫 ServiceNow REST API v2\n(Table Incident Ingestion)"]
+    end
+
+    Browser <-->|HTTPS / WSS| AppRunner
+    Microservices -->|OTel Telemetry| AppRunner
+    ECR -->|Deploy Container| AppRunner
+    AppRunner <--> BedrockService
+    AppRunner <--> CWService
+    AppRunner --> S3Service
+    AppRunner <--> CRCluster
+    CRCluster --- PGVector
+    AppRunner <--> ServiceNowAPI
+```
+
+> 📖 **For detailed architecture specifications and deployment variations (including ECS Fargate CloudFormation templates), see [`docs/architecture.md`](docs/architecture.md).**
+
+---
+
 ## 🚀 Quick Start in 60 Seconds
 
 ### 1. Clone & Configure
 ```bash
-git clone https://github.com/sameer-j/IncidentTwin.git
-cd IncidentTwin
+git clone https://github.com/learningsam20/agentic_incident_twin.git
+cd agentic_incident_twin
 cp .env.example .env
 ```
-Ensure your `.env` contains your CockroachDB connection string and AWS Bedrock credentials (see [Developer Setup Guide](docs/setup.md) for details).
+Ensure your `.env` contains your CockroachDB connection string and AWS Bedrock credentials.
 
-### 2. Start Locally
+### 2. Start Stack Locally
 ```bash
-./start.sh
+bash scripts/start.sh
 ```
 This single script initializes database schemas, seeds vector memory and runbooks, and starts the frontend and backend servers.
 
+To stop the stack:
+```bash
+bash scripts/stop.sh
+```
+
 ---
 
-## ☁️ 1-Click Deployment to AWS
+## ☁️ 1-Click AWS Deployment
 
-Deploy the entire IncidentTwin full-stack application (FastAPI + React Command Center + Demo Microservice + CockroachDB Vector Memory) to **AWS App Runner** or **AWS ECS Fargate**:
+Deploy the entire IncidentTwin full-stack application (FastAPI + React Command Center + Demo Microservice + CockroachDB Vector Memory) to **AWS App Runner**:
 
 ```bash
 # 1. Authenticate with AWS CLI
 aws configure
 
 # 2. Run the 1-click deployment script
-bash deploy.sh
+bash scripts/deploy.sh
 ```
 
 **What the script does automatically**:
 1. Creates an Amazon ECR container repository (`incidenttwin-app`).
 2. Builds the hardened multi-stage production container image (`Dockerfile`).
 3. Pushes the image to Amazon ECR.
-4. Provisions an **AWS App Runner** service with environment variables, health checks, auto-scaling, and outputs the live public HTTPS endpoint: **`https://xpv9fgm2cc.us-east-1.awsapprunner.com`**.
+4. Provisions or updates the **AWS App Runner** service with environment variables, health checks, auto-scaling, and outputs the live public HTTPS endpoint: **`https://xpv9fgm2cc.us-east-1.awsapprunner.com`**.
 
-*For complete step-by-step instructions and ECS CloudFormation deployments, see [docs/setup.md](docs/setup.md).*
+> 📖 **For complete step-by-step setup, Docker instructions, and ECS CloudFormation deployments, see [`docs/setup.md`](docs/setup.md).**
 
 ---
 
-## 🌐 Application Port Directory
+## 🌐 Local Development Port Directory
 
 | Component | URL | Purpose |
 | :--- | :--- | :--- |
-| **🌐 Hosted Production URL** | [https://xpv9fgm2cc.us-east-1.awsapprunner.com](https://xpv9fgm2cc.us-east-1.awsapprunner.com) | Live Public Application on AWS App Runner |
 | **SRE Command Center** | [http://localhost:5090](http://localhost:5090) | Interactive Incident Feed, Service Map, Timeline, and Approval Gateway |
 | **Backend REST & WS API** | [http://localhost:5091/docs](http://localhost:5091/docs) | FastAPI OpenAPI Documentation, Telemetry Ingestion, and WebSockets |
 | **Demo Target App UI** | [http://localhost:5093](http://localhost:5093) | Live E-Commerce Storefront (`checkout-api`) |
@@ -205,7 +234,7 @@ bash deploy.sh
 
 ---
 
-## 🧪 Chaos Testing & Live Demonstrations
+## 🧪 Chaos Testing & Resilience Verification
 
 ### 1. Trigger an Incident
 Inject a synthetic CloudWatch latency spike into `checkout-api`:
@@ -228,8 +257,6 @@ Click **`[APPROVE & also resolve related]`** in the UI:
 3. Automatically cascade-resolves related open incidents and syncs ServiceNow.
 4. Writes the successful outcome back to CockroachDB vector memory.
 
-*(Full walkthrough script available in [docs/demo.md](docs/demo.md)).*
-
 ---
 
 ## 🧰 Technology Stack
@@ -242,6 +269,5 @@ Click **`[APPROVE & also resolve related]`** in the UI:
 
 ---
 
-## 📄 License & Attribution
-Developed for the **CockroachDB × AWS Hackathon 2026**.  
+## 📄 License
 Released under the **MIT License**.

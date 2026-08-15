@@ -323,7 +323,7 @@ IncidentTwin is packaged into a production multi-stage container image (`Dockerf
 
 | AWS Target | Recommended For | Cost & Operational Profile | How to Deploy |
 | :--- | :--- | :--- | :--- |
-| **🚀 AWS App Runner** *(Recommended)* | Hackathon demo, staging, fast production | Fully managed container service, automated public HTTPS endpoint, auto-scaling, no manual VPC/ALB overhead. | `bash scripts/deploy_aws.sh` |
+| **🚀 AWS App Runner** *(Recommended)* | Staging, rapid deployment, production | Fully managed container service, automated public HTTPS endpoint, auto-scaling, no manual VPC/ALB overhead. | `bash scripts/deploy_aws.sh` |
 | **🏢 AWS ECS Fargate** | Enterprise production | Serverless containers in private VPC subnets behind an Application Load Balancer with fine-grained IAM roles. | `aws cloudformation deploy --template-file aws/cloudformation.yml` |
 | **💡 AWS Lightsail Containers** | Low-cost dev/demo | Predictable flat-rate container hosting with public HTTPS URL. | `aws lightsail push-container-image` |
 

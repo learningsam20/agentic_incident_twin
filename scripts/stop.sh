@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 [ -f "$ROOT/logs/backend.pid" ]  && kill "$(cat "$ROOT/logs/backend.pid")"  2>/dev/null || true
 [ -f "$ROOT/logs/app.pid" ]      && kill "$(cat "$ROOT/logs/app.pid")"      2>/dev/null || true
