@@ -471,9 +471,9 @@ HTML_CONTENT = """<!DOCTYPE html>
         <div class="card">
           <div class="card-icon">🗺️</div>
           <h3 class="card-h">2. Context & Root Cause</h3>
-          <p class="card-p">Queries live CMDB service dependencies in CockroachDB, isolates bottleneck nodes, and performs multi-metric correlation via Claude 3.5 Sonnet.</p>
+          <p class="card-p">Queries live CMDB service dependencies in CockroachDB, isolates bottleneck nodes, and performs multi-metric correlation via Amazon Bedrock.</p>
           <div class="pill-list">
-            <span class="pill highlight">Claude 3.5</span>
+            <span class="pill highlight">Amazon Bedrock</span>
             <span class="pill">CMDB Topology</span>
           </div>
         </div>
@@ -501,7 +501,7 @@ HTML_CONTENT = """<!DOCTYPE html>
 
       <div class="slide-footer">
         <div class="brand-mark"><div class="brand-dot"></div> IncidentTwin • Agent Swarm Core</div>
-        <div>LangGraph Cyclical DAG • Amazon Bedrock Claude 3.5 Sonnet</div>
+        <div>LangGraph Cyclical DAG • Amazon Bedrock Foundation Models</div>
       </div>
     </div>
   </section>
@@ -636,7 +636,7 @@ flowchart LR
     end
 
     subgraph AI ["☁️ 4. AWS AI Core"]
-        Bedrock["Amazon Bedrock\n(Claude 3.5 Sonnet)"]
+        Bedrock["Amazon Bedrock\n(Foundation Models)"]
         Titan["Amazon Titan\n(Text Embeddings)"]
     end
 
@@ -687,7 +687,7 @@ flowchart LR
     subgraph AWS_Cloud ["☁️ AWS Cloud Infrastructure (us-east-1)"]
         ECR["📦 Amazon ECR\n(Private incidenttwin-app:latest)"]
         AppRunner["🚀 AWS App Runner Service\n(FastAPI Backend + React 18 SPA)\nPort :8080 | HTTPS Managed TLS"]
-        BedrockService["🧠 Amazon Bedrock\n(Claude 3.5 Sonnet & Titan)"]
+        BedrockService["🧠 Amazon Bedrock\n(Foundation Models & Titan)"]
         CWService["📊 Amazon CloudWatch\n(Metrics & EventBridge)"]
         S3Service["📦 Amazon S3\n(Post-Mortem Storage)"]
     end
@@ -749,7 +749,7 @@ flowchart LR
           <h3 class="card-h">AWS Infrastructure Advantages</h3>
           <p class="card-p">
             • <strong>1-Click App Runner Deploy</strong>: Serverless container execution with automated TLS, auto-scaling, and health monitoring.<br><br>
-            • <strong>Amazon Bedrock Intelligence</strong>: Enterprise-grade Claude 3.5 Sonnet inference with zero model training data retention.<br><br>
+            • <strong>Amazon Bedrock Intelligence</strong>: Enterprise-grade foundation model inference with zero model training data retention.<br><br>
             • <strong>EventBridge Integration</strong>: Native event bus triggering incident swarm triage from CloudWatch telemetry alarms.
           </p>
           <div class="pill-list">
@@ -797,7 +797,7 @@ flowchart LR
 
         <div style="display: flex; gap: 24px; justify-content: center; width: 100%; max-width: 1400px;">
           <div class="card" style="flex: 1; padding: 24px 30px; text-align: left; border-left: 4px solid #38bdf8;">
-            <div style="font-size: 13px; color: #94a3b8; font-weight: 700; text-transform: uppercase; margin-bottom: 6px;">Live Cloud Application</div>
+            <div style="font-size: 13px; color: #94a3b8; font-weight: 700; text-transform: uppercase; margin-bottom: 6px;">Live Demo Application</div>
             <div style="font-family: 'JetBrains Mono', monospace; font-size: 15px; color: #38bdf8; font-weight: 700;">https://xpv9fgm2cc.us-east-1.awsapprunner.com</div>
           </div>
 

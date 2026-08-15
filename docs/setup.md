@@ -1,6 +1,6 @@
 # 🛠️ IncidentTwin Developer Setup & Deployment Guide
 
-Welcome to the **IncidentTwin** setup guide. This document provides step-by-step instructions for running IncidentTwin locally for development and deploying it to production on **AWS** and **CockroachDB Cloud**.
+Welcome to the **IncidentTwin** setup guide. This document provides step-by-step instructions for running IncidentTwin locally for development, running with Docker, and deploying to production on **AWS** and **CockroachDB Cloud**.
 
 ---
 
@@ -13,8 +13,8 @@ Welcome to the **IncidentTwin** setup guide. This document provides step-by-step
    - [FastAPI Backend Service](#32-start-fastapi-backend-orchestrator)
    - [React 18 Frontend Command Center](#33-start-react-frontend-ui)
    - [Target Microservice (Demo App)](#34-start-target-microservice)
-4. [Chaos Simulation & Live Testing](#4-chaos-simulation--live-testing)
-5. [Local Docker Container Build](#5-local-docker-container-build)
+4. [Running Locally with Docker (Recommended)](#4-running-locally-with-docker-recommended)
+5. [Chaos Simulation & Live Testing](#5-chaos-simulation--live-testing)
 6. [1-Click AWS App Runner Deployment](#6-1-click-aws-app-runner-deployment)
 7. [Enterprise AWS ECS Fargate Deployment](#7-enterprise-aws-ecs-fargate-deployment)
 8. [Troubleshooting & FAQs](#8-troubleshooting--faqs)
@@ -25,11 +25,11 @@ Welcome to the **IncidentTwin** setup guide. This document provides step-by-step
 
 Ensure the following tools are installed on your workstation:
 
+* **Docker** (Docker Desktop, OrbStack, or Colima)
 * **Python 3.11+** (Python 3.13 recommended) with `pip`
 * **Node.js 18+** & `npm`
-* **Docker** (Docker Desktop or Colima)
 * **AWS CLI v2** configured with valid credentials (`aws configure`)
-* **CockroachDB Cloud Account** (Serverless cluster with `pgvector` support)
+* **CockroachDB Cloud Account** (Serverless cluster with `pgvector` support) or local CockroachDB container
 
 ---
 
@@ -84,7 +84,7 @@ Initialize all database tables (CMDB, workflow state checkpoints, pgvector SOP r
 python3 -m pip install -r backend/requirements.txt
 
 # Run database schema migration and SOP vector embedding seed
-python3 scripts/seed_crdb.py
+python3 backend/app/seed.py
 ```
 
 ### 3.2 Start FastAPI Backend Orchestrator
@@ -122,7 +122,45 @@ npm start
 
 ---
 
-## 4. Chaos Simulation & Live Testing
+## 4. Running Locally with Docker (Recommended)
+
+IncidentTwin is packaged into a unified multi-stage container that builds the React frontend, sets up the Python FastAPI backend, runs the demo microservice, and automatically runs CockroachDB migrations.
+
+### 4.1 Build the Production Container
+
+```bash
+docker build -t incidenttwin-app:local .
+```
+
+### 4.2 Run Container with Environment Variables
+
+```bash
+docker run -d \
+  --name incidenttwin \
+  -p 8080:8080 \
+  --env-file .env \
+  incidenttwin-app:local
+```
+
+### 4.3 Access the Unified Application
+
+* 🌐 **SRE Command Center & API**: `http://localhost:8080`
+* 📑 **Interactive OpenAPI Docs**: `http://localhost:8080/docs`
+* 🩺 **Health Check**: `http://localhost:8080/api/health`
+
+### 4.4 View Logs & Stop Container
+
+```bash
+# Stream runtime logs
+docker logs -f incidenttwin
+
+# Stop and remove container
+docker stop incidenttwin && docker rm incidenttwin
+```
+
+---
+
+## 5. Chaos Simulation & Live Testing
 
 IncidentTwin includes a built-in chaos engine to test multi-agent diagnosis and state recovery under pressure:
 
@@ -144,21 +182,6 @@ bash scripts/chaos_kill.sh
 
 ---
 
-## 5. Local Docker Container Build
-
-Test the unified production multi-stage container locally:
-
-```bash
-# Build unified production container (Linux amd64/arm64)
-docker build -t incidenttwin-app:local .
-
-# Run container on port 8080
-docker run -p 8080:8080 --env-file .env incidenttwin-app:local
-```
-* Single-port unified application: `http://localhost:8080`
-
----
-
 ## 6. 1-Click AWS App Runner Deployment
 
 Deploy the entire production stack (FastAPI backend + React SPA + CockroachDB connection) to AWS with a single command:
@@ -176,7 +199,7 @@ bash scripts/deploy_aws.sh
 3. Builds the `linux/amd64` multi-stage production Docker container.
 4. Pushes versioned image tags to Amazon ECR.
 5. Provisions or updates the **AWS App Runner** service with managed TLS, auto-scaling, and health checks.
-6. Outputs the live public HTTPS endpoint (e.g. `https://xpv9fgm2cc.us-east-1.awsapprunner.com`).
+6. Outputs the live public HTTPS endpoint: **`https://xpv9fgm2cc.us-east-1.awsapprunner.com`**.
 
 ---
 
@@ -203,8 +226,8 @@ aws cloudformation deploy \
 ### Q: Why did App Runner show `Invalid Access Role`?
 * **Solution**: Ensure your App Runner service uses an IAM role with `AWSAppRunnerServicePolicyForECRAccess` attached and `build.apprunner.amazonaws.com` in its trust policy (e.g., `AppRunnerECRAccessRole`).
 
-### Q: How do I test with Amazon Bedrock Claude 3.5 Sonnet?
-* **Solution**: Ensure model access for `anthropic.claude-3-5-sonnet-20240620-v1` is enabled in your AWS Bedrock console under **Model Access (us-east-1)**.
+### Q: How do I configure Amazon Bedrock foundation models?
+* **Solution**: Ensure model access for your chosen Bedrock model (e.g. `anthropic.claude-3-5-sonnet-20240620-v1` or Amazon Nova) is enabled in your AWS Bedrock console under **Model Access (us-east-1)**.
 
 ### Q: Can I run without an active ServiceNow instance?
 * **Solution**: Yes! Leave `SIMULATE_SERVICENOW=true` in `.env`. The built-in in-memory mock engine provides full bidirectional ITSM sync for testing.
@@ -214,4 +237,3 @@ aws cloudformation deploy \
 ## 📚 Related Documentation
 * [Technical & Cloud Architecture](architecture.md)
 * [Executive Presentation (PDF)](IncidentTwin_Presentation.pdf)
-

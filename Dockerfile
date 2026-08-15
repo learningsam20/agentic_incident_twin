@@ -50,9 +50,8 @@ COPY --from=frontend-builder /build/frontend/dist ./frontend/dist/
 # Copy backend application source
 COPY backend/ ./backend/
 COPY scripts/ ./scripts/
-COPY entrypoint.sh ./
 
-RUN chmod +x entrypoint.sh scripts/*.sh
+RUN chmod +x scripts/*.sh
 
 # Port 8080 (AWS App Runner / ECS container standard)
 EXPOSE 8080 5093 5094
@@ -62,4 +61,4 @@ ENV PORT=8080 \
     PYTHONUNBUFFERED=1 \
     PYTHONPATH=/app/backend
 
-ENTRYPOINT ["/app/entrypoint.sh"]
+ENTRYPOINT ["/app/scripts/entrypoint.sh"]

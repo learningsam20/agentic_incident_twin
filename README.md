@@ -1,15 +1,15 @@
-# 🪳 IncidentTwin: Autonomous SRE Command Center
+# 🪳 IncidentTwin: Autonomous Agentic SRE Command Center
 
 <div align="center">
 
-![IncidentTwin Banner](https://img.shields.io/badge/CockroachDB_Cloud-Managed_Distributed_SQL_%26_Vector_Search-6933FF?style=for-the-badge&logo=cockroachlabs&logoColor=white)
-![AWS Bedrock](https://img.shields.io/badge/Amazon_Bedrock-Claude_3.5_Sonnet-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white)
+![Agentic SRE](https://img.shields.io/badge/Agentic_AI-Autonomous_SRE_Agent_Swarm-6933FF?style=for-the-badge&logo=cockroachlabs&logoColor=white)
+![CockroachDB](https://img.shields.io/badge/CockroachDB_Cloud-Durable_Agent_State_%26_Vector_Memory-6933FF?style=for-the-badge&logo=cockroachlabs&logoColor=white)
+![AWS Bedrock](https://img.shields.io/badge/Amazon_Bedrock-Multi--Agent_Foundation_Models-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white)
 ![AWS App Runner](https://img.shields.io/badge/AWS_App_Runner-Live_Production_HTTPS-527FFF?style=for-the-badge&logo=amazonaws&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-LangGraph_Orchestrator-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![React](https://img.shields.io/badge/React_18-TypeScript_%2B_Vite-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![FastAPI LangGraph](https://img.shields.io/badge/FastAPI-LangGraph_Agent_Orchestrator-009688?style=for-the-badge&logo=fastapi&logoColor=white)
 
 ### 🌐 Live Production Application
-# 👉 **[https://xpv9fgm2cc.us-east-1.awsapprunner.com](https://xpv9fgm2cc.us-east-1.awsapprunner.com)** 👈
+# 👉 **[Live Demo Application](https://xpv9fgm2cc.us-east-1.awsapprunner.com)** 👈
 
 🎬 **[Watch YouTube Video Demo](https://youtu.be/kwHQFXjggWY)** • 📊 **[Executive Presentation (PDF)](docs/IncidentTwin_Presentation.pdf)** • 🛠️ **[Developer Setup Guide](docs/setup.md)** • 🏗️ **[Architecture Guide](docs/architecture.md)**
 
@@ -19,26 +19,41 @@
 
 ## ⚡ Executive Overview
 
-**IncidentTwin** is an autonomous, crash-resilient Site Reliability Engineering (SRE) Command Center powered by **CockroachDB Cloud** and **AWS**. It combines high-frequency OpenTelemetry stream ingestion, a 4-agent **LangGraph** swarm on **Amazon Bedrock (Claude 3.5 Sonnet)**, and atomic state checkpointing on CockroachDB to diagnose, mitigate, and resolve microservice outages in **under 30 seconds**.
+**IncidentTwin** is an autonomous, crash-resilient Site Reliability Engineering (SRE) Agent Command Center powered by **CockroachDB Cloud** and **AWS**. It combines high-frequency OpenTelemetry stream ingestion, an autonomous multi-agent swarm orchestrator on **Amazon Bedrock Foundation Models**, and atomic state checkpointing on CockroachDB to diagnose, mitigate, and resolve microservice outages in **under 30 seconds**.
 
 ### 🌟 Key Features at a Glance
 
 | Feature | Description | CockroachDB & AWS Capability |
 | :--- | :--- | :--- |
-| **🛡️ Zero-Loss Durable State** | State is atomically checkpointed after every node. Hard-killing the agent process (`kill -9`) causes **zero data loss**; the restarted worker resumes seamlessly. | **CockroachDB ACID Checkpoints** (`workflow_state`) |
-| **🧠 Hybrid Vector RAG** | Vectorizes metric anomalies with Amazon Bedrock embeddings. Searches historical post-mortems via `<->` L2 distance and **actively filters out failed actions**. | **Distributed Vector Indexing** (`VECTOR(1536)`) |
-| **🗺️ Real-Time CMDB Blast Radius** | Discovers upstream/downstream service dependencies and visualizes cascade impacts on an interactive topological map. | **Managed CockroachDB MCP Server** (`cmdb_services`) |
+| **🛡️ Zero-Loss Durable Agent State** | Agent execution state is atomically checkpointed after every node. Hard-killing the agent process (`kill -9`) causes **zero data loss**; the restarted worker agent resumes seamlessly. | **CockroachDB ACID Checkpoints** (`workflow_state`) |
+| **🧠 Failure-Aware Hybrid Vector RAG** | Vectorizes metric anomalies with Amazon Bedrock embeddings. Searches historical post-mortems via `<->` L2 distance and **actively filters out failed agent actions**. | **Distributed Vector Indexing** (`VECTOR(1536)`) |
+| **🗺️ Real-Time CMDB Blast Radius** | Discovers upstream/downstream service dependencies and visualizes cascade impacts on an interactive topological agent map. | **Managed CockroachDB MCP Server** (`cmdb_services`) |
 | **⚡ 1-Click Human Approval Gateway** | Human operators review synthesized diagnoses, confidence scores, and executable runbooks with optional command override and blast-radius cascade resolution. | **Transactional Human Gateway** (`approval_records`) |
 | **📈 Live OTel MELT Correlation** | Ingests OpenTelemetry Metrics, Events, Logs, and Traces into live Apache ECharts time-series graphs synchronized with incident windows. | **CloudWatch / OpenTelemetry Stream** (`metric_samples`) |
 | **🎫 Enterprise ServiceNow Ingest** | Bidirectionally mirrors ServiceNow incidents with automatic Configuration Item name normalization and async batch resolution. | **ServiceNow Table API & Local Mirror** (`snow_tickets`) |
-| **📊 Continuous Learning Dashboard** | Visualizes agent evolution, success vs. failure ratios, historical runbook efficacy, and natural language memory recall. | **Agent Memory Learning Engine** (`incident_memory`) |
+| **📊 Continuous Agent Learning Dashboard** | Visualizes agent evolution, success vs. failure ratios, historical runbook efficacy, and natural language vector memory recall. | **Agent Memory Learning Engine** (`incident_memory`) |
+
+---
+
+## 🤖 Multi-Agent Swarm System Directory
+
+IncidentTwin coordinates specialized autonomous AI agents, each handling a dedicated phase of incident triage and remediation:
+
+| Agent Name | Architectural Role | Core Function & Responsibility | Tooling & Infrastructure |
+| :--- | :--- | :--- | :--- |
+| **🚨 Anomaly Detector Agent** | Signal Ingestion & Triage | Continuously ingests high-frequency OpenTelemetry MELT telemetry and CloudWatch alarms; detects statistical anomalies and maps initial blast radius. | Amazon CloudWatch, OpenTelemetry Ingestion API |
+| **🗺️ Context & Topology Agent** | Dependency Graph Isolation | Traverses upstream/downstream CMDB dependency graphs stored in CockroachDB to isolate bottleneck microservices, database clusters, and downstream cascade risks. | CockroachDB `cmdb_services`, Managed MCP Server |
+| **🧠 Memory & SOP Agent** | Semantic Vector Runbook Recall | Performs 1536-dimensional hybrid vector search over historical incident post-mortems and SOP runbooks while actively filtering out historically failed remediation paths. | CockroachDB `incident_memory` (`pgvector`), Amazon Bedrock Embeddings |
+| **🛠️ Diagnosis & Mitigator Agent** | Remediation Synthesis & Gate | Synthesizes root-cause hypotheses with Bedrock foundation models, formulates executable mitigation SQL/commands, and pauses at the Human Approval Gateway. | Amazon Bedrock AI Core, `approval_records` Transactional Gateway |
+| **📝 Post-Mortem Learner Agent** | Institutional Memory & Writeback | Validates telemetry recovery against SLA thresholds post-remediation, writes automated post-mortems to Amazon S3, and commits new learned vector rules to CockroachDB. | CockroachDB `incident_memory` Writeback, Amazon S3 Storage |
+| **💬 NL2SQL Query Agent** | Conversational SRE Assistant | Natural language interface allowing SREs to inspect live CockroachDB telemetry, incident history, and database internal metrics using conversational SQL queries. | Schema Introspection Engine, Amazon Bedrock |
 
 ---
 
 ## 📸 Visual Tour & Application Gallery
 
 ### 1. Active Incident Command Center
-> *Real-time topological blast radius map (`React Flow`), durable 6-node LangGraph execution timeline, live OpenTelemetry MELT stream (`Apache ECharts`), and the 1-click Human Approval Gateway.*
+> *Real-time topological blast radius map (`React Flow`), durable 6-node LangGraph agent execution timeline, live OpenTelemetry MELT stream (`Apache ECharts`), and the 1-click Human Approval Gateway.*
 
 <div align="center">
   <img src="docs/assets/command_center.png" alt="IncidentTwin SRE Command Center" width="950" style="border-radius: 8px; border: 1px solid #2a303c; box-shadow: 0 4px 20px rgba(0,0,0,0.5);" />
@@ -56,7 +71,7 @@
 ---
 
 ### 3. Continuous Agent Learning & Failure Avoidance Dashboard
-> *Visualizes historical outcomes written back to CockroachDB vector memory (`incident_memory`), learned rules with natural language rationale, and semantic vector recall.*
+> *Visualizes historical outcomes written back to CockroachDB vector memory (`incident_memory`), learned agent rules with natural language rationale, and semantic vector recall.*
 
 <div align="center">
   <img src="docs/assets/learning_dashboard.png" alt="Learning & Memory Dashboard" width="950" style="border-radius: 8px; border: 1px solid #2a303c; box-shadow: 0 4px 20px rgba(0,0,0,0.5);" />
@@ -74,7 +89,7 @@
 ---
 
 ### 5. Natural Language Cockroach Query Agent (NL2SQL)
-> *Interactive conversational interface that translates human SRE queries into precise, validated CockroachDB SQL queries using schema introspection.*
+> *Interactive conversational agent interface that translates human SRE queries into precise, validated CockroachDB SQL queries using schema introspection.*
 
 <div align="center">
   <img src="docs/assets/cockroach_query_agent.png" alt="Cockroach Query Agent" width="950" style="border-radius: 8px; border: 1px solid #2a303c; box-shadow: 0 4px 20px rgba(0,0,0,0.5);" />
@@ -117,7 +132,7 @@ flowchart TD
         Context --> Memory["3. Memory Agent"]
         Memory <-->|Vector L2 Search\nFilter out FAILED| Vectors
         Memory --> Diag["4. Diagnosis Agent"]
-        Diag <-->|SOP Synthesis| Bedrock["Amazon Bedrock\nClaude 3.5 Sonnet"]
+        Diag <-->|SOP Synthesis| Bedrock["Amazon Bedrock\nFoundation Models"]
         Diag --> Approval["5. Approval Gateway\n(Durable Pause)"]
         Approval -->|Operator Action| Remed["6. Remediation &\nValidation Agent"]
         Remed -->|Write Outcome & Embedding| Vectors
@@ -148,7 +163,7 @@ flowchart LR
     subgraph AWS_Cloud ["☁️ AWS Cloud Infrastructure (us-east-1)"]
         ECR["📦 Amazon ECR\n(Private incidenttwin-app:latest)"]
         AppRunner["🚀 AWS App Runner Service\n(FastAPI Backend + React 18 SPA)\nPort :8080 | HTTPS Managed TLS"]
-        BedrockService["🧠 Amazon Bedrock\n(Claude 3.5 Sonnet & Titan)"]
+        BedrockService["🧠 Amazon Bedrock\n(Foundation Models & Titan)"]
         CWService["📊 Amazon CloudWatch\n(Metrics & EventBridge)"]
         S3Service["📦 Amazon S3\n(Post-Mortem Storage)"]
     end
@@ -262,7 +277,7 @@ Click **`[APPROVE & also resolve related]`** in the UI:
 ## 🧰 Technology Stack
 
 - **Database & Memory**: [CockroachDB Cloud](https://www.cockroachlabs.com/) (Distributed SQL, Vector Indexing `pgvector` compatible, ACID Transactions, Managed MCP Server)
-- **AI Reasoning & Embeddings**: [Amazon Bedrock](https://aws.amazon.com/bedrock/) (Anthropic Claude 3.5 Sonnet, Titan Embeddings 1536-dim)
+- **AI Reasoning & Embeddings**: [Amazon Bedrock](https://aws.amazon.com/bedrock/) (Foundation Models, Titan Embeddings 1536-dim)
 - **Backend Orchestrator**: Python 3.13, [FastAPI](https://fastapi.tiangolo.com/), [asyncpg](https://github.com/MagicStack/asyncpg), LangGraph
 - **Frontend Command Center**: React 18, TypeScript, [Vite](https://vitejs.dev/), [React Flow](https://reactflow.dev/), [Apache ECharts](https://echarts.apache.org/), [Zustand](https://github.com/pmndrs/zustand)
 - **Observability & ITSM**: OpenTelemetry (MELT), AWS CloudWatch, ServiceNow Table API
